@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rinshodo Inc. — Japanese Market Entry Partner</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #0a0a0a;
+    --surface: #111111;
+    --surface2: #181818;
+    --border: rgba(255,255,255,0.08);
+    --border2: rgba(255,255,255,0.14);
+    --text: #f0ede8;
+    --muted: rgba(240,237,232,0.5);
+    --accent: #c8b89a;
+    --accent2: #e8d9c0;
+    --gold: #d4af72;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 4rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--accent2);
+  }
+
+  .nav-logo span {
+    font-size: 0.7rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: -2px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 0 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 40%, rgba(200,184,154,0.07) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(212,175,114,0.05) 0%, transparent 60%);
+  }
+
+  .hero-line {
+    position: absolute;
+    top: 0; right: 30%;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, var(--border2) 30%, var(--border) 70%, transparent);
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 2rem;
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 7vw, 7rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+    position: relative;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    position: relative;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    border: 1px solid var(--border2);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .hero-cta:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(200,184,154,0.04);
+  }
+
+  .hero-cta::after {
+    content: '→';
+    transition: transform 0.3s;
+  }
+
+  .hero-cta:hover::after { transform: translateX(4px); }
+
+  .hero-scroll {
+    position: absolute;
+    right: 4rem;
+    bottom: 6rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .hero-scroll-line {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, var(--muted), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollLine {
+    0%, 100% { opacity: 0.3; transform: scaleY(1); }
+    50% { opacity: 1; transform: scaleY(0.6); }
+  }
+
+  /* SECTION BASE */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+  }
+
+  .section-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-tag::before {
+    content: '';
+    display: block;
+    width: 30px;
+    height: 1px;
+    background: var(--gold);
+    opacity: 0.6;
+  }
+
+  /* ABOUT */
+  .about {
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .about-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 2rem;
+  }
+
+  .about-left h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .about-right p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+  }
+
+  .about-right p strong {
+    color: var(--text);
+    font-weight: 400;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .stat {
+    padding: 2.5rem;
+    border-right: 1px solid var(--border);
+    position: relative;
+  }
+
+  .stat:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--accent2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* FOUNDER */
+  .founder {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .founder-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+
+  .founder-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    color: var(--accent2);
+  }
+
+  .founder-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+  }
+
+  .founder-bio p {
+    font-size: 1rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 1.25rem;
+  }
+
+  .founder-bio p strong {
+    color: var(--accent2);
+    font-weight: 400;
+  }
+
+  /* CAPABILITIES */
+  .capabilities {
+    border-top: 1px solid var(--border);
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+
+  .cap-item {
+    background: var(--black);
+    padding: 2.5rem;
+    transition: background 0.3s;
+  }
+
+  .cap-item:hover { background: var(--surface); }
+
+  .cap-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem;
+    font-weight: 300;
+    color: var(--border2);
+    line-height: 1;
+    margin-bottom: 1.25rem;
+  }
+
+  .cap-title {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .cap-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  /* VISION */
+  .vision {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .vision h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.8rem, 5vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.1;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+  }
+
+  .vision h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .vision p {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 560px;
+    margin: 0 auto 3rem;
+    line-height: 1.9;
+  }
+
+  /* CONTACT */
+  .contact {
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+
+  .contact h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 4vw, 4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .contact-info p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 2rem;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-row:last-child { border-bottom: none; }
+
+  .contact-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    min-width: 80px;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .contact-value a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  .contact-value a:hover { color: var(--accent2); }
+
+  .contact-form {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 3rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group label {
+    display: block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    background: var(--black);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 0.85rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 300;
+    outline: none;
+    transition: border-color 0.3s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-submit {
+    width: 100%;
+    padding: 1rem;
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+
+  .form-submit:hover {
+    background: var(--accent);
+    color: var(--black);
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  footer p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1.25rem 2rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 2rem; }
+    .hero { padding: 0 2rem 5rem; }
+    .about, .founder-inner, .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .cap-grid { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: 1fr; }
+    .stat { border-right: none; border-bottom: 1px solid var(--border); }
+    .stat:last-child { border-bottom: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">
+    Rinshodo
+    <span>株式会社琳匠堂</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#founder">Founder</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-tag fade-in">Japan Market Entry Partner</div>
+
+  <h1 class="fade-in">
+    We bring <em>world-class</em><br>brands to Japan.
+  </h1>
+
+  <p class="hero-sub fade-in">
+    Rinshodo is a Tokyo-based market entry firm specializing in exclusive distribution partnerships for premium international brands entering the Japanese market.
+  </p>
+
+  <a href="#contact" class="hero-cta fade-in">Partner with us</a>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-left fade-in">
+    <div class="section-tag">About</div>
+    <h2>Built on<br><em>proven scale</em><br>and deep roots.</h2>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-number">¥500M+</div>
+        <div class="stat-label">Revenue built</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">100+</div>
+        <div class="stat-label">Team members led</div>
+      </div>
+      <div class="stat">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Years as founder</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="about-right fade-in">
+    <p>
+      Rinshodo was founded with a singular purpose: to connect <strong>exceptional international brands</strong> with Japan's sophisticated consumer market — and to do so with the speed, precision, and cultural fluency that major distributors cannot offer.
+    </p>
+    <p>
+      We operate as a lean, high-conviction partner. We take <strong>exclusive distribution rights</strong>, build the market from the ground up, and execute with a network built over a decade of entrepreneurship across Japan's most influential consumer channels.
+    </p>
+    <p>
+      Our approach is modeled after the most efficient brand-building structures in the world: <strong>minimal fixed cost, maximum leverage</strong>. We own the relationship, the channel, and the brand story — while you retain full control of your product and IP.
+    </p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="founder">
+  <div class="founder-inner">
+    <div class="fade-in">
+      <div class="section-tag">Founder</div>
+      <div class="founder-name">D. Someya</div>
+      <div class="founder-title">Founder & Representative Director</div>
+      <div style="width: 60px; height: 1px; background: var(--gold); opacity: 0.5; margin-bottom: 2rem;"></div>
+      <div style="font-size: 0.8rem; color: var(--muted); line-height: 2;">
+        <div style="margin-bottom: 0.5rem; color: var(--accent);">Rinshodo Inc. / 株式会社琳匠堂</div>
+        <div style="line-height: 1.9;">
+          〒150-0002<br>
+          東京都渋谷区渋谷２丁目１９番１５号<br>
+          宮益坂ビルディング６０９
+        </div>
+        <div style="margin-top: 1.5rem;">
+          <a href="mailto:contact@rinshodo.com" style="color: var(--gold); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.1em;">contact@rinshodo.com</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="founder-bio fade-in">
+      <p>
+        Dai Someya is a serial entrepreneur based in Japan with over a decade of experience building and scaling consumer businesses. At 19, he founded his first company — a premium education consultancy specializing in university admissions — growing it to <strong>¥500M in annual revenue with a team of 100+</strong>, before a successful exit five years later.
+      </p>
+      <p>
+        His career spans multiple verticals: B2B consulting, proprietary trading systems, and consumer brand building. What connects them is a consistent ability to identify <strong>underserved markets, build fast, and scale efficiently</strong>.
+      </p>
+      <p>
+        Today, Dai is focused on a single thesis: <strong>Japan is dramatically under-served by the global functional wellness category</strong>. International brands that have achieved significant scale in the US and Europe have largely ignored or failed to penetrate the Japanese market — not because the demand isn't there, but because the right distribution partner hasn't existed.
+      </p>
+      <p>
+        Rinshodo exists to be that partner. With a direct network spanning <strong>hospitality, nightlife, retail, and digital channels</strong>, we offer international brands a credible, committed, and commercially driven path into Japan.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="capabilities" id="capabilities">
+  <div class="section-tag fade-in">What we offer</div>
+  <div class="cap-grid">
+    <div class="cap-item fade-in">
+      <div class="cap-number">01</div>
+      <div class="cap-title">Exclusive Distribution</div>
+      <div class="cap-desc">We take full responsibility for Japan-market exclusivity. You maintain complete control of your brand, product, and global IP while we build the distribution network on your behalf.</div>
+    </div>
+    <div class="cap-item fade-in">
+      <div class="cap-number">02</div>
+      <div class="cap-title">Channel Access</div>
+      <div class="cap-desc">Direct access to Japan's premium hospitality, nightlife, and lifestyle channels — built over 10+ years. We go where mainstream distributors don't, reaching the tastemakers and early adopters who drive cultural adoption.</div>
+    </div>
+    <div class="cap-item fade-in">
+      <div class="cap-number">03</div>
+      <div class="cap-title">Regulatory Navigation</div>
+      <div class="cap-desc">Full management of Japanese import regulations, food labeling requirements, and compliance. We handle the complexity so you don't have to build an in-house Japan team.</div>
+    </div>
+    <div class="cap-item fade-in">
+      <div class="cap-number">04</div>
+      <div class="cap-title">Brand Localization</div>
+      <div class="cap-desc">Cultural translation without compromise. We adapt your brand narrative for the Japanese consumer while preserving the core identity and premium positioning you've built.</div>
+    </div>
+    <div class="cap-item fade-in">
+      <div class="cap-number">05</div>
+      <div class="cap-title">Demand Generation</div>
+      <div class="cap-desc">Organic community-led growth through Japan's most influential lifestyle networks. We create genuine word-of-mouth momentum before spending on paid channels.</div>
+    </div>
+    <div class="cap-item fade-in">
+      <div class="cap-number">06</div>
+      <div class="cap-title">Transparent Partnership</div>
+      <div class="cap-desc">Regular reporting, clear commercial terms, and a genuine alignment of incentives. We grow when you grow. We believe in long-term partnerships over transactional arrangements.</div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="vision fade-in">
+  <div class="section-tag" style="justify-content: center; margin-bottom: 2rem;">Our focus</div>
+  <h2>Japan's functional wellness market is <em>wide open</em>.</h2>
+  <p>
+    The global functional mushroom and adaptogen category is growing at 15%+ annually. Japan — one of the world's most sophisticated wellness markets — has seen virtually no premium brand entry. We are here to change that, one exceptional brand at a time.
+  </p>
+  <a href="#contact" class="hero-cta" style="margin: 0 auto; display: inline-flex;">Start a conversation</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info fade-in">
+    <div class="section-tag">Contact</div>
+    <h2>Let's build<br><em>Japan</em><br>together.</h2>
+    <p>
+      We are actively seeking exclusive distribution partnerships with premium functional wellness brands entering Japan for the first time. If you have a product we should know about, we'd like to hear from you.
+    </p>
+    <div class="contact-details">
+      <div class="contact-row">
+        <span class="contact-label">Company</span>
+        <span class="contact-value">Rinshodo Inc. (株式会社琳匠堂)</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Founder</span>
+        <span class="contact-value">Dai Someya (染谷 大)</span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Location</span>
+        <span class="contact-value">
+          〒150-0002 東京都渋谷区渋谷２丁目１９番１５号<br>
+          宮益坂ビルディング６０９
+        </span>
+      </div>
+      <div class="contact-row">
+        <span class="contact-label">Email</span>
+        <span class="contact-value"><a href="mailto:contact@rinshodo.com">contact@rinshodo.com</a></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form fade-in">
+    <div class="form-group">
+      <label>Your name</label>
+      <input type="text" placeholder="Full name">
+    </div>
+    <div class="form-group">
+      <label>Company</label>
+      <input type="text" placeholder="Company name">
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="your@email.com">
+    </div>
+    <div class="form-group">
+      <label>Message</label>
+      <textarea rows="5" placeholder="Tell us about your brand and interest in the Japanese market."></textarea>
+    </div>
+    <button class="form-submit">Send Message →</button>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Rinshodo</div>
+  <p>© 2025 Rinshodo Inc. (株式会社琳匠堂)<br>〒150-0002 東京都渋谷区渋谷２丁目１９番１５号 宮益坂ビルディング６０９</p>
+  <p style="font-size: 0.7rem;">Japanese Market Entry Partner</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
